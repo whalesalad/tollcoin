@@ -52,3 +52,15 @@ footer .brand{font-size:21px}
 .skip:focus{top:8px}
 @media(max-width:760px){.reading{grid-template-columns:1fr;gap:30px;padding-top:24px}.mast{min-height:66px}aside nav{position:static}aside ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}.intro p:first-child{font-size:22px}.label{margin-bottom:10px}footer{flex-wrap:wrap}}
 @media(max-width:430px){aside a{gap:6px}.brand{font-size:24px}.actions{gap:16px}footer span{display:none}}
+
+/* Illustrations stay in the reading order of the cases they describe. */
+.hero-illustrated{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,74px);align-items:center}
+.hero-illustrated h1{font-size:clamp(50px,6.1vw,77px)}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block}
+figcaption{font:14px/1.55 var(--system);color:var(--muted);margin-top:9px}
+.traffic{border-top:2px solid var(--green);padding-top:6px}
+.traffic figcaption{max-width:46ch}
+.scene{margin:26px 0}
+.scene small{font-size:12px}
+@media(max-width:850px){.hero-illustrated{grid-template-columns:1fr}.hero-illustrated h1{font-size:clamp(48px,8vw,67px)}.traffic{width:min(100%,460px)}}

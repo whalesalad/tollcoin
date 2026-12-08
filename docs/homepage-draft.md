@@ -16,6 +16,11 @@ You’d still block traffic you don’t want. The difference is that you’d hav
 
 Maybe you read two or three stories a year from a particular newspaper. A subscription doesn’t make much sense for you. But someone spent a week reporting the story you came to read, and you’d happily pay a dollar for it.
 
+<figure class="scene">
+  <img src="/media/reader-paywall-720.webp" srcset="/media/reader-paywall-720.webp 720w, /media/reader-paywall-1440.webp 1440w" sizes="(max-width: 760px) 91vw, (max-width: 1150px) 64vw, 740px" width="1440" height="960" loading="lazy" decoding="async" alt="Over a reader’s shoulder, a newspaper article on a laptop is interrupted by a subscription offer.">
+  <figcaption>An occasional reader reaches the subscription offer halfway through a story. <small>AI-generated illustration.</small></figcaption>
+</figure>
+
 Imagine opening the link, seeing the price, and approving it with a wallet you already use. You could read the story without creating another account. The paper would earn money from a reader who might otherwise have closed the tab.
 
 What should a story cost? That’s for the publisher to figure out. A magazine could try fifty cents an article and see how readers respond. A newsletter could let people choose what to pay, perhaps with a ten-cent minimum. And if your daughter wrote the piece and you want to give twenty dollars, there’s no reason you should have to stop at fifty cents.
@@ -29,6 +34,11 @@ Money is one thing a site could accept. Another is a small computing job that yo
 ## Where research comes in
 
 There’s computing power sitting idle all over the world. Suppose you lend your computer to a project searching for a solution to a difficult math problem. If the project can verify your work and give you a receipt, a publisher could choose to accept that receipt for a story.
+
+<figure class="scene">
+  <img src="/media/research-lab-720.webp" srcset="/media/research-lab-720.webp 720w, /media/research-lab-1440.webp 1440w" sizes="(max-width: 760px) 91vw, (max-width: 1150px) 64vw, 740px" width="1440" height="960" loading="lazy" decoding="async" alt="Two researchers compare simulation plots on a monitor with figures in an open notebook.">
+  <figcaption>A simulation can take many runs. Some of those runs could be shared across volunteered machines. <small>AI-generated illustration.</small></figcaption>
+</figure>
 
 Some jobs might fit into a short visit. Others, like simulations used to study how proteins fold or investigate possible drug treatments, could need hours on a machine someone volunteers. We want to find out which jobs actually make sense. You’d know what you were running, who it was for, and when it would stop.
 

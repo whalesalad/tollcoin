@@ -1,4 +1,4 @@
-import { readFile, writeFile, rm, mkdir, copyFile } from 'node:fs/promises';
+import { readFile, writeFile, rm, mkdir, copyFile, cp } from 'node:fs/promises';
 import { marked } from 'marked';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
@@ -28,7 +28,7 @@ await mkdir(new URL('proposal/',dist),{recursive:true});
 const {start,sections}=sectionize(await read('docs/homepage-draft.md'));
 const [title,...intro]=start.trim().split('\n');
 const blurb='An open protocol proposal for websites to earn from bots, readers to buy a single story, and researchers to put volunteered computing power to use.';
-const hero = `<div class="hero"><p class="kicker"><span></span> Open protocol proposal</p><h1>${escape(title.slice(2))}</h1><div class="intro">${marked.parse(intro.join('\n'))}</div><div class="actions"><a class="button" href="#${sections[0].id}">Explore the idea <span aria-hidden="true">↓</span></a><a href="/proposal/">Read the proposal <span aria-hidden="true">→</span></a></div></div>`;
+const hero = `<div class="hero hero-illustrated"><div class="hero-copy"><p class="kicker"><span></span> Open protocol proposal</p><h1>${escape(title.slice(2))}</h1><div class="intro">${marked.parse(intro.join('\n'))}</div><div class="actions"><a class="button" href="#${sections[0].id}">Explore the idea <span aria-hidden="true">↓</span></a><a href="/proposal/">Read the proposal <span aria-hidden="true">→</span></a></div></div><figure class="traffic"><img src="/media/catalog-traffic.svg" width="420" height="296" alt="A heavy crawl fills the catalog queue while customers wait. With an agreed rate limit, the same customers share the queue with fewer crawler requests."><figcaption>A crawler could pay for catalog access and agree to leave time between requests.</figcaption></figure></div>`;
 await writeFile(new URL('index.html',dist),layout({title:'Tollcoin — What if bots paid their way?',description:blurb,body:hero+article(sections),home:true,path:'/'}));
 // The public proposal includes the research, not the internal website production brief.
 const proposal = sectionize(await read('README.md')).sections.filter(s=>/^\d+\. /.test(s.title) && !s.title.startsWith('9. '));
@@ -38,3 +38,4 @@ const proposalIntro='<div class="hero"><p class="kicker"><span></span> Concept a
 await writeFile(new URL('proposal/index.html',dist),layout({title:'Working proposal — Tollcoin',description:blurb,home:false,path:'/proposal/',body:proposalIntro+article(proposal)}));
 await writeFile(new URL('404.html',dist),'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — Tollcoin</title><link rel="stylesheet" href="/style.css"></head><body><main class="frame hero"><h1>Page not found</h1><p><a href="/">Return to Tollcoin</a></p></main></body></html>');
 for(const name of ['style.css','mark.svg','_headers']) await copyFile(new URL('../site/'+name,import.meta.url),new URL(name,dist));
+await cp(new URL('../site/media/',import.meta.url),new URL('media/',dist),{recursive:true});

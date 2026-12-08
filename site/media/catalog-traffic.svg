@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="296" viewBox="0 0 420 296" role="img" aria-labelledby="title desc">
+<title id="title">Two ways requests can reach the same catalog</title>
+<desc id="desc">During an unrestricted crawl, customer requests wait among many crawler requests. If the crawler agrees to a price and a pace, fewer of its requests reach the catalog at once.</desc>
+<defs>
+  <g id="crawler"><rect x="-6" y="-6" width="12" height="12" rx="1.5" fill="#a45d3c"/></g>
+  <g id="customer"><circle r="7" fill="#236754"/></g>
+  <g id="origin" fill="none" stroke="#344b40" stroke-width="1.8"><rect x="0" y="-16" width="36" height="32" rx="4" fill="#f8f7f1"/><path d="M0-1h36m-28-7h12m-12 15h12"/><circle cx="29" cy="-8" r="1.2"/><circle cx="29" cy="7" r="1.2"/></g>
+  <g id="route" fill="none" stroke="#839288" stroke-width="1.5"><path d="M27 0h306m-7-5 7 5-7 5"/></g>
+</defs>
+<rect width="420" height="296" rx="5" fill="#eef1e8"/>
+<g font-family="system-ui,sans-serif" fill="#21392f">
+<text x="24" y="32" font-size="13" letter-spacing="1.2">TRAFFIC TO ONE CATALOG</text>
+<use href="#customer" x="31" y="58"/><text x="45" y="63" font-size="15">Customer</text>
+<use href="#crawler" x="151" y="58"/><text x="165" y="63" font-size="15">Crawler</text>
+<path d="M24 81h372m-372 100h372" stroke="#c4cdbf"/>
+<text x="24" y="111" font-size="19" font-family="Georgia,serif">During a heavy crawl</text>
+<text x="341" y="116" font-size="12">Catalog</text>
+<g transform="translate(0 145)">
+<use href="#route"/><use href="#origin" x="350"/>
+<use href="#customer" x="54"/><use href="#crawler" x="80"/><use href="#crawler" x="101"/><use href="#customer" x="126"/><use href="#crawler" x="149"/><use href="#crawler" x="170"/><use href="#crawler" x="191"/><use href="#customer" x="215"/><use href="#crawler" x="238"/><use href="#crawler" x="259"/><use href="#crawler" x="280"/><use href="#crawler" x="301"/>
+</g>
+<text x="24" y="212" font-size="19" font-family="Georgia,serif">With a limit on crawler traffic</text>
+<g transform="translate(0 246)">
+<use href="#route"/><use href="#origin" x="350"/>
+<use href="#customer" x="54"/><use href="#customer" x="126"/><use href="#crawler" x="170"/><use href="#customer" x="215"/><use href="#crawler" x="280"/>
+</g>
+</g></svg>
