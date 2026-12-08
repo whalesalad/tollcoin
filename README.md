@@ -127,25 +127,7 @@ The potential scale is meaningful. One billion completed, half-second, single-co
 
 Tollcoin should be a family of interoperable components, not a single monolithic platform.
 
-```text
-Browser / HTTP client / autonomous agent
-                    |
-             Tollcoin Gateway
-                    |
-      +-------------+-------------+
-      |             |             |
-   Compute         Pay        Contribute
-      |             |             |
-   Scheduler    Payment       Receipt / credit
-      |         adapters         verifier
- Client runtime     |             |
-      |             |             |
- Result verifier ---+------ Accounting / settlement
-                    |
-              Access pass
-                    |
-           Protected resource
-```
+![How a client obtains access through Compute, Pay, or Contribute](site/media/access-protocol.svg)
 
 ### Gateway and access protocol
 
@@ -242,7 +224,7 @@ Let's build an internet where access is fair, contribution is meaningful, and th
 
 Build a restrained, modern, technically credible public-interest website. Think open standards organization or scientific infrastructure project rather than cryptocurrency exchange. Favor clear typography, generous whitespace, simple system diagrams, accessibility, and excellent mobile performance. Avoid speculative crypto imagery, coin-price graphics, neon trading dashboards, stock-photo clutter, and aggressive conversion tactics.
 
-The website should demonstrate the project's values: no advertising, no hidden computation, no tracking by default, no unnecessary client-side JavaScript, and no manipulative sign-up flows. A static-first implementation is appropriate; choose the simplest maintainable stack. If an interactive explainer is included, it must be a simulation, not a live toll imposed on visitors.
+The website should demonstrate the project's values: no advertising, no hidden computation, no tracking by default, and no manipulative sign-up flows. Use JavaScript where interaction makes the idea easier to understand. If an interactive explainer is included, it must be a simulation, not a live toll imposed on visitors.
 
 ### What not to claim
 

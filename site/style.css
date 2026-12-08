@@ -64,3 +64,16 @@ figcaption{font:14px/1.55 var(--system);color:var(--muted);margin-top:9px}
 .scene{margin:26px 0}
 .scene small{font-size:12px}
 @media(max-width:850px){.hero-illustrated{grid-template-columns:1fr}.hero-illustrated h1{font-size:clamp(48px,8vw,67px)}.traffic{width:min(100%,460px)}}
+
+.protocol-flow{margin:24px 0 36px;border:1px solid var(--line);border-radius:8px;background:#f3f4ec;overflow:hidden;scroll-margin-top:18px}
+.protocol-flow figcaption{margin:0;padding:18px 16px 10px;text-align:center;color:var(--ink)}
+.protocol-flow figcaption strong{font:400 clamp(22px,3vw,30px)/1.25 var(--serif);letter-spacing:-.03em}
+.route-controls{display:flex;justify-content:center;gap:4px;padding:4px 4px 14px}
+.route-controls button{cursor:pointer;border-radius:18px;border:1px solid #b3bfb2;background:var(--paper);color:var(--ink);font:550 14px/1.3 var(--system);padding:8px 12px}
+.route-controls button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.route-controls button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.protocol-flow svg{display:block;width:100%;height:auto}
+.protocol-flow svg.narrow{aspect-ratio:284/522;max-height:545px}
+.protocol-flow .active .lane{stroke:#185547;stroke-width:3}
+.protocol-flow .omit,.protocol-flow .narrow .fork path:not(:nth-child(2)),.protocol-flow .narrow .merge path:first-child{display:none}
+.protocol-flow .route-note{border-top:1px solid var(--line);margin:8px 0 0;padding:16px 20px;font-size:15px;background:#ecf0e6}

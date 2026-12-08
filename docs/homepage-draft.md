@@ -29,7 +29,7 @@ What should a story cost? That’s for the publisher to figure out. A magazine c
 
 The crawler fetching a catalog and the reader opening a story both start by asking a website for a page. Tollcoin proposes adding a way for the website to answer that ordinary web request with its terms. A crawler could accept automatically within its budget. A reader could decide with a click. The site would still choose what to leave free.
 
-Money is one thing a site could accept. Another is a small computing job that you agree to run. A third is proof of work you’ve already done for a project the site supports.
+Money is one thing a site could accept. Another is a small computing job that you agree to run. A third is proof of work you’ve already done for a project the site supports. [See how the three paths work](/proposal/#access-diagram).
 
 ## Where research comes in
 

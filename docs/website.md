@@ -1,6 +1,6 @@
 # Working on tollcoin.org
 
-The site uses Markdown, a small Node build script, and plain CSS. Cloudflare Workers serves the generated static HTML. The homepage and working proposal run without JavaScript, analytics, cookies, external fonts, or a database.
+The site uses Markdown, a small Node build script, and plain CSS. Cloudflare Workers serves the generated static HTML. The proposal uses a small JavaScript module for the interactive access diagram. Its SVG source also renders in the repository README.
 
 ## Edit the words
 
