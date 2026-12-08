@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "tollcoin",
+  "account_id": "95d2bee444ec3134ec2a4630fd957784",
   "compatibility_date": "2026-06-01",
   "workers_dev": false,
   "routes": [{ "pattern": "tollcoin.org", "custom_domain": true }],

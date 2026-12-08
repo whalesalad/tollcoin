@@ -21,10 +21,14 @@ npm run dev
 
 Open the local address printed by Wrangler. The homepage is at `/` and the full proposal at `/proposal/`. Run `npm run build` in a separate terminal after edits to refresh the preview.
 
-## Deploy when ready
+## Production deployments
 
-`npm run deploy:check` prepares a Wrangler dry run. It does not publish anything or validate ownership of the domain. To publish, authenticate Wrangler with an account that controls the active Cloudflare zone for tollcoin.org and run `npm run deploy`. Review existing DNS and site hosting first. The custom domain in `wrangler.jsonc` points the root hostname at this Worker. There is no www alias configured.
+`npm run deploy:check` prepares a Wrangler dry run. It does not publish anything or validate ownership of the domain. The production zone and Worker belong to the WHALESALAD account specified in the Wrangler configuration. To publish an update, authenticate Wrangler with access to that account and run `npm run deploy`. Review existing DNS and site hosting first. The custom domain in `wrangler.jsonc` points the root hostname at this Worker. There is no www alias configured.
 
 The public site lets people share the proposal through their own mail app. It has no signup form, contact inbox, or payment collection.
 
 If new asset paths return a local 404 after a rebuild, restart Wrangler so it indexes the added files. The [visual asset notes](visuals.md) record the illustration sources and prompts.
+
+### Initial deployment
+
+On December 8, 2026, Wrangler uploaded site commit `4f17f8c` and attached `tollcoin.org` as its custom domain. The initial Worker version is `9783c046-54f1-400d-8f38-f92fec136fb8`.
