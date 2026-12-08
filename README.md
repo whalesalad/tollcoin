@@ -203,16 +203,11 @@ An experimental deployment on a small, operator-authorized subset of web propert
 7. **Where we start:** open-source bot protection first; useful work, credits, and payments next; broader ecosystem later.
 8. **Principles and participation:** openness, consent, privacy, public benefit; invite developers, operators, and researchers to follow or contribute once real contact channels exist.
 
-### Suggested hero copy
+### Homepage positioning
 
-**A better way to pay for the internet.**
+Use the newspaper example to introduce all three exchanges in the opening. An occasional reader could buy one story, a crawler could pay to index the archive, and a lab could receive computing time from a reader whose contribution the paper recognizes. Each audience gets a direct entry into the page. The gateway is the first engineering experiment. Keep that sequencing in the roadmap.
 
-Pay with money. Pay with computation. Pay with contribution.
-
-Tollcoin is an open initiative exploring a better exchange of value between the people who use the internet and the people who build it. Make automated traffic contribute, give creators a direct path to compensation, and put otherwise wasted computation to work on meaningful problems.
-
-Primary CTA: **Explore the vision**  
-Secondary CTA: **Read the proposal** (link to a real published proposal when available)
+The current homepage copy lives in `docs/homepage-draft.md`.
 
 ### Suggested closing copy
 

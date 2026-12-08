@@ -54,8 +54,6 @@ footer .brand{font-size:21px}
 @media(max-width:430px){aside a{gap:6px}.brand{font-size:24px}.actions{gap:16px}footer span{display:none}}
 
 /* Illustrations stay in the reading order of the cases they describe. */
-.hero-illustrated{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,74px);align-items:center}
-.hero-illustrated h1{font-size:clamp(50px,6.1vw,77px)}
 figure{margin:0}
 figure img{width:100%;height:auto;display:block}
 figcaption{font:14px/1.55 var(--system);color:var(--muted);margin-top:9px}
@@ -63,7 +61,6 @@ figcaption{font:14px/1.55 var(--system);color:var(--muted);margin-top:9px}
 .traffic figcaption{max-width:46ch}
 .scene{margin:26px 0}
 .scene small{font-size:12px}
-@media(max-width:850px){.hero-illustrated{grid-template-columns:1fr}.hero-illustrated h1{font-size:clamp(48px,8vw,67px)}.traffic{width:min(100%,460px)}}
 
 .protocol-flow{margin:24px 0 36px;border:1px solid var(--line);border-radius:8px;background:#f3f4ec;overflow:hidden;scroll-margin-top:18px}
 .protocol-flow figcaption{margin:0;padding:18px 16px 10px;text-align:center;color:var(--ink)}
@@ -77,3 +74,15 @@ figcaption{font:14px/1.55 var(--system);color:var(--muted);margin-top:9px}
 .protocol-flow .active .lane{stroke:#185547;stroke-width:3}
 .protocol-flow .omit,.protocol-flow .narrow .fork path:not(:nth-child(2)),.protocol-flow .narrow .merge path:first-child{display:none}
 .protocol-flow .route-note{border-top:1px solid var(--line);margin:8px 0 0;padding:16px 20px;font-size:15px;background:#ecf0e6}
+
+.home-opening{padding:clamp(36px,5vw,64px) 0 clamp(20px,3vw,40px)}
+.home-opening h1{max-width:21ch;font-size:clamp(43px,5.8vw,70px);letter-spacing:-.045em}
+.home-opening .intro{max-width:none}
+.home-opening .intro p{max-width:775px}
+.story-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:26px 0 0;border-block:1px solid var(--line)}
+.story-links a{padding:14px 12px;display:flex;gap:12px;align-items:center;text-decoration:none;font:500 clamp(15px,2vw,19px)/1.3 var(--serif)}
+.story-links a:hover span{text-decoration:underline}
+.story-links a + a{border-left:1px solid var(--line)}
+.story-links svg{flex:none;width:39px;height:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chapters .traffic{width:min(100%,480px);margin:24px 0}
+@media(max-width:600px){.story-links a{gap:5px;flex-flow:column;align-items:start;padding:10px 7px}.story-links svg{width:30px;height:25px}}

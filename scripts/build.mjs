@@ -27,9 +27,10 @@ await rm(dist,{recursive:true,force:true});
 await mkdir(new URL('proposal/',dist),{recursive:true});
 const {start,sections}=sectionize(await read('docs/homepage-draft.md'));
 const [title,...intro]=start.trim().split('\n');
-const blurb='An open protocol proposal for websites to earn from bots, readers to buy a single story, and researchers to put volunteered computing power to use.';
-const hero = `<div class="hero hero-illustrated"><div class="hero-copy"><p class="kicker"><span></span> Open protocol proposal</p><h1>${escape(title.slice(2))}</h1><div class="intro">${marked.parse(intro.join('\n'))}</div><div class="actions"><a class="button" href="#${sections[0].id}">Explore the idea <span aria-hidden="true">↓</span></a><a href="/proposal/">Read the proposal <span aria-hidden="true">→</span></a></div></div><figure class="traffic"><img src="/media/catalog-traffic.svg" width="420" height="296" alt="A heavy crawl fills the catalog queue while customers wait. With an agreed rate limit, the same customers share the queue with fewer crawler requests."><figcaption>A crawler could pay for catalog access and agree to leave time between requests.</figcaption></figure></div>`;
-await writeFile(new URL('index.html',dist),layout({title:'Tollcoin — What if bots paid their way?',description:blurb,body:hero+article(sections),home:true,path:'/'}));
+const blurb='An open protocol for buying a single article, paying for crawler access, and contributing computer time to research.';
+const homepageTitle=title.slice(2);
+const hero = `<div class="hero home-opening"><p class="kicker"><span></span> Open protocol proposal</p><h1>${escape(homepageTitle)}</h1><div class="intro">${marked.parse(intro.join('\n'))}</div></div>`;
+await writeFile(new URL('index.html',dist),layout({title:`Tollcoin — ${homepageTitle}`,description:blurb,body:hero+article(sections),home:true,path:'/'}));
 // The public proposal includes the research, not the internal website production brief.
 const graphic = await read('site/media/access-protocol.svg');
 const diagram = `<figure class="protocol-flow" id="access-diagram" aria-label="Proposed access protocol">
