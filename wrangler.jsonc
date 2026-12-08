@@ -4,6 +4,37 @@
   "account_id": "95d2bee444ec3134ec2a4630fd957784",
   "compatibility_date": "2026-06-01",
   "workers_dev": false,
-  "routes": [{ "pattern": "tollcoin.org", "custom_domain": true }],
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "routes": [
+    {
+      "pattern": "tollcoin.org",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/updates/join",
+      "/updates/leave"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "UPDATES_DB",
+      "database_name": "tollcoin-updates",
+      "database_id": "c2921df6-ecab-4371-86e1-344ac570e4e8"
+    }
+  ],
+  "main": "worker/updates.js",
+  "ratelimits": [
+    {
+      "name": "SIGNUP_LIMIT",
+      "namespace_id": "683197410",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
+    }
+  ]
 }

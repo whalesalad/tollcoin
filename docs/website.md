@@ -16,6 +16,7 @@ Use Node 22.12 or newer and run these commands from the project directory.
 ```sh
 npm ci
 npm test
+npx wrangler d1 migrations apply UPDATES_DB --local
 npm run dev
 ```
 
@@ -25,7 +26,19 @@ Open the local address printed by Wrangler. The homepage is at `/` and the full 
 
 `npm run deploy:check` prepares a Wrangler dry run. It does not publish anything or validate ownership of the domain. The production zone and Worker belong to the WHALESALAD account specified in the Wrangler configuration. To publish an update, authenticate Wrangler with access to that account and run `npm run deploy`. Review existing DNS and site hosting first. The custom domain in `wrangler.jsonc` points the root hostname at this Worker. There is no www alias configured.
 
-The public site lets people share the proposal through their own mail app. It has no signup form, contact inbox, or payment collection.
+### Project updates list
+
+The Get updates link takes visitors to the email form on the homepage. The Worker saves requests to the private D1 database named `tollcoin-updates`. It stores the address, request time, consent copy version, and a random unsubscribe key. Duplicate requests do not create a second entry. The form does not send mail or verify ownership of a mailbox. There is no public list or export endpoint.
+
+To check interest without accessing addresses, run:
+
+```sh
+npx wrangler d1 execute UPDATES_DB --remote --command 'SELECT COUNT(*) AS signup_requests FROM subscribers'
+```
+
+To publish database changes, apply migrations with `npx wrangler d1 migrations apply UPDATES_DB --remote` before deploying the Worker. Keep subscriber data and leave keys out of source control and logs. The current consent copy is in `site/signup.html`; the recorded version is `project-updates-v1`.
+
+Before the first mailing, select a sender and set up domain authentication and address confirmation. Treat these records as unverified signup requests. Use only for the promised project updates. Include each recipient’s personal `https://tollcoin.org/updates/leave?key=LEAVE_KEY` link and honor removals before each send. Opening that link shows a confirmation form. Submitting it deletes the row from the active list. No mailing provider or automated campaign is configured.
 
 If new asset paths return a local 404 after a rebuild, restart Wrangler so it indexes the added files. The [visual asset notes](visuals.md) record the illustration sources and prompts.
 

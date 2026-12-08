@@ -13,7 +13,7 @@ const sectionize = s => {
     return {title,id:slug(title),html:marked.parse(p.slice(end).trim())};
   })};
 };
-const nav = home => `<header class="mast"><a class="brand" href="/" aria-label="Tollcoin home"><img src="/mark.svg" width="32" height="32" alt="">Tollcoin</a><nav aria-label="Main"><a href="/"${home?' aria-current="page"':''}>The idea</a><a href="/proposal/"${home?'':' aria-current="page"'}>Proposal</a></nav></header>`;
+const nav = home => `<header class="mast"><a class="brand" href="/" aria-label="Tollcoin home"><img src="/mark.svg" width="32" height="32" alt="">Tollcoin</a><nav aria-label="Main"><a href="/"${home?' aria-current="page"':''}>The idea</a><a href="/proposal/"${home?'':' aria-current="page"'}>Proposal</a><a class="updates-nav" href="/#updates">Get updates</a></nav></header>`;
 const layout = ({title,description,body,home,path}) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f1"><title>${escape(title)}</title><meta name="description" content="${escape(description)}">
 <link rel="canonical" href="https://tollcoin.org${path}"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="https://tollcoin.org${path}"><link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head>
@@ -30,7 +30,7 @@ const [title,...intro]=start.trim().split('\n');
 const blurb='An open protocol for buying a single article, paying for crawler access, and contributing computer time to research.';
 const homepageTitle=title.slice(2);
 const hero = `<div class="hero home-opening"><p class="kicker"><span></span> Open protocol proposal</p><h1>${escape(homepageTitle)}</h1><div class="intro">${marked.parse(intro.join('\n'))}</div></div>`;
-await writeFile(new URL('index.html',dist),layout({title:`Tollcoin — ${homepageTitle}`,description:blurb,body:hero+article(sections),home:true,path:'/'}));
+await writeFile(new URL('index.html',dist),layout({title:`Tollcoin — ${homepageTitle}`,description:blurb,body:hero+article(sections)+await read('site/signup.html'),home:true,path:'/'}));
 // The public proposal includes the research, not the internal website production brief.
 const graphic = await read('site/media/access-protocol.svg');
 const diagram = `<figure class="protocol-flow" id="access-diagram" aria-label="Proposed access protocol">

@@ -1,0 +1,6 @@
+CREATE TABLE subscribers (
+  email TEXT PRIMARY KEY COLLATE NOCASE NOT NULL,
+  requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  consent_version TEXT NOT NULL,
+  leave_key TEXT NOT NULL UNIQUE
+);

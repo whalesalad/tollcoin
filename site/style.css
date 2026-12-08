@@ -86,3 +86,18 @@ figcaption{font:14px/1.55 var(--system);color:var(--muted);margin-top:9px}
 .story-links svg{flex:none;width:39px;height:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .chapters .traffic{width:min(100%,480px);margin:24px 0}
 @media(max-width:600px){.story-links a{gap:5px;flex-flow:column;align-items:start;padding:10px 7px}.story-links svg{width:30px;height:25px}}
+
+.mast nav{align-items:center}
+.mast nav .updates-nav{padding:6px 12px;background:var(--green);border-radius:4px;color:white}
+.signup{margin:42px 0;background:#edf1e8;border-top:2px solid var(--green);padding:clamp(22px,4vw,44px);scroll-margin-top:16px}
+.signup h2{margin:8px 0 12px}
+.signup p,.signup form{max-width:64ch}
+.signup label{display:block;font-size:15px;font-weight:600}
+.signup-row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.signup input,.signup button,.reply button{font:inherit;padding:10px 14px;border:1px solid var(--green);border-radius:4px}
+.signup-row input{min-width:0;flex:1 1 200px}
+.signup button,.reply button{cursor:pointer;background:var(--green);color:white}
+.signup small{display:block;color:var(--muted);font-size:14px}
+.form-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.reply{max-width:700px;padding-block:12vh}
+@media(max-width:520px){.mast{gap:6px}.mast nav{gap:11px;font-size:13px}.mast .brand{font-size:20px;gap:5px}.mast .brand img{width:24px;height:24px}.mast nav .updates-nav{padding:6px}.signup-row button{flex-grow:1}}
